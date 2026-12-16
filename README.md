@@ -1,9 +1,8 @@
-# llm-output-techniques
+# Four ways to shape language model output
 
-Prompting techniques are usually explained with vibes. This repo gives four
-of them **offline, measurable demonstrations** — no API keys, no GPU, just
-numpy — by modeling each technique as what it actually is at the output
-distribution level.
+Use small NumPy experiments to measure how four prompting and decoding
+techniques change the distribution of possible outputs. All four run
+offline without a GPU or an API key.
 
 ## The idea
 
@@ -41,7 +40,7 @@ map visible.
    under (a) no constraint, (b) reject-and-resample, (c) logit bans.
    Measures violation rate and attempts per output: masking wins on both.
 4. **Verbalized sampling** — alignment collapse modeled as sharpening a
-   long-tailed response distribution (`p^β`, β=3). Compares entropy,
+   long-tailed response distribution ($`p^\beta`$, $`\beta=3`$). Compares entropy,
    distinct outputs, and tail coverage for direct sampling, temperature,
    and "give me 5 candidates with probabilities" (sampling the verbalized
    distribution). Verbalizing restores diversity temperature can't.
@@ -56,17 +55,7 @@ map visible.
 | `demo_verbalized_sampling.py` | Diversity recovery after simulated alignment collapse |
 | `requirements.txt` | numpy, matplotlib |
 
-```mermaid
-flowchart TD
-    F1[shallow reasoning] --> T1[self-consistency voting]
-    F2[broken formatting] --> T2[constrained JSON decoding]
-    F3[unwanted content] --> T3[negative prompting / logit bans]
-    F4[mode collapse] --> T4[verbalized sampling]
-    T1 --> M[measured offline on toy generators]
-    T2 --> M
-    T3 --> M
-    T4 --> M
-```
+![Four ways to shape language model output · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
